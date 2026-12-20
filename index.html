@@ -1,0 +1,995 @@
+<!DOCTYPE html><!--  Last Published: Thu Dec 17 2026 01:05:37 GMT+0000 (Coordinated Universal Time)  -->
+<html data-wf-page="698d0eaabcc50bd5678d9a66" data-wf-site="672e7e5e798e20bcafe9482c" lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Harper Daniel</title>
+  <meta content="Freelance Product and Digital Designer" name="description">
+  <meta content="Harper Daniel" property="og:title">
+  <meta content="Freelance Product and Digital Designer" property="og:description">
+  <meta content="Harper Daniel" name="twitter:title">
+  <meta content="Freelance Product and Digital Designer" name="twitter:description">
+  <meta property="og:type" content="website">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <link href="css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="css/hdpt.webflow.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
+  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
+  <script type="text/javascript">WebFont.load({  google: {    families: ["Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic","Babylonica:400","Inter:300,400,500,600,700"]  }});</script>
+  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
+  <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
+  <link href="images/webclip.gif" rel="apple-touch-icon">
+</head>
+<body data-arena-page="index.html" class="body-5">
+  <div class="nav-top-left">
+    <a href="index.html" aria-current="page" class="navigation-item w-inline-block w--current">
+      <div>Harper Daniel</div>
+    </a>
+    <div class="contact-button-wrap">
+      <div class="w-embed w-script"><button id="email-btn" onclick="copyEmail()" class="navigation-item">Contact</button>
+        <script>
+function copyEmail() {
+  // 1. Define the email address to copy
+  const emailText = "info@harperdaniel.com";
+  const btn = document.getElementById("email-btn");
+  // 2. Use the modern Clipboard API
+  navigator.clipboard.writeText(emailText).then(() => {
+    // 3. Provide visual feedback to the user
+    const originalText = btn.innerText;
+    btn.innerText = "Email Copied!";
+    // 4. Reset the button back to original text after 2 seconds
+    setTimeout(() => {
+      btn.innerText = originalText;
+    }, 4000);
+  }).catch(err => {
+    console.error("Failed to copy email: ", err);
+  });
+}
+</script>
+      </div>
+      <div class="contact-button-options">
+        <a href="https://www.are.na/harper-daniel/channels" target="_blank" class="navigation-item hide-for-now w-inline-block">
+          <div class="navigation-text">Are.na</div>
+        </a>
+        <a href="https://www.instagram.com/harper__daniel/" target="_blank" class="navigation-item hide-for-now w-inline-block">
+          <div class="navigation-text">Instagram</div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="body-wrap">
+    <div class="w-embed w-script">
+      <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+      <style>
+:root {
+  --hd-blue: #FFFBF8;
+  --hd-ink: #989898;
+  --hd-active: #fff;
+  --hd-panel: #474747;
+  --hd-canvas: #FFFBF8;
+  --hd-gap: 4px;
+  --hd-image-width: 400px;
+  --hd-image-height: 300px;
+  --hd-image-gap: 400px;
+  --hd-pad: 8px;
+  --hd-panel-radius: 3px;
+  --hd-image-radius: 3px;
+  --hd-font: "Areal", "Arial", -apple-system, sans-serif;
+  --hd-font-size: 14px;
+}
+#project-source {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+#hd-stage,
+#hd-stage *,
+#hd-stage *::before,
+#hd-stage *::after {
+  box-sizing: border-box;
+}
+#hd-stage * {
+  margin: 0;
+  padding: 0;
+  color: var(--hd-ink);
+  font-family: var(--hd-font);
+  font-size: var(--hd-font-size);
+  text-align: left;
+  text-decoration: none;
+  list-style: none;
+}
+#hd-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  opacity: 0;
+  cursor: default;
+  pointer-events: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#hd-stage a {
+  cursor: pointer;
+}
+#hd-stage.is-ready {
+  opacity: 1;
+}
+#hd-scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#hd-scroll::-webkit-scrollbar {
+  display: none;
+}
+#hd-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+  padding: var(--hd-gap);
+  background: transparent;
+  will-change: transform;
+}
+#hd-track .hd-loop-set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: 100%;
+  gap: var(--hd-gap);
+}
+.hd-cards {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--hd-image-gap);
+  background: var(--hd-canvas);
+}
+.hd-loop-spacer {
+  flex: 0 0 150vw;
+  width: 150vw;
+  height: 1px;
+  background: transparent;
+}
+.hd-card {
+  display: flex;
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  align-items: center;
+  gap: var(--hd-gap);
+}
+.hd-card-link {
+  display: flex;
+  width: auto;
+  height: auto;
+  align-items: center;
+  gap: var(--hd-gap);
+}
+.hd-image-wrap {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--hd-image-width);
+  height: auto;
+  object-fit: cover;
+  overflow: hidden;
+  background: var(--hd-canvas);
+  border-radius: var(--hd-image-radius);
+  filter: drop-shadow(0 2px 9px #E8DDD5);
+}
+.hd-card img,
+.hd-card video {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  object-position: top center;
+}
+/*
+  Safari and iOS otherwise paint a viewport-sized overlay play
+  button on top of the autoplaying background videos.
+*/
+.hd-card video {
+  pointer-events: none;
+}
+.hd-card video::-webkit-media-controls,
+.hd-card video::-webkit-media-controls-enclosure,
+.hd-card video::-webkit-media-controls-panel,
+.hd-card video::-webkit-media-controls-play-button,
+.hd-card video::-webkit-media-controls-overlay-play-button,
+.hd-card video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+#hd-grid {
+  position: fixed;
+  right: var(--hd-pad);
+  top: var(--hd-gap);
+  left: 164px;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 4fr 6fr 2fr;
+  align-items: start;
+  gap: var(--hd-gap);
+  pointer-events: auto;
+  touch-action: none;
+}
+#hd-grid .hd-col {
+  display: flex;
+  min-width: 0;
+  min-height: 16px;
+  flex-direction: column;
+  align-self: start;
+  padding: var(--hd-pad);
+  border-radius: var(--hd-panel-radius);
+  background: var(--hd-panel);
+  overflow: hidden;
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#hd-grid .hd-col ul {
+  padding: 0;
+}
+#hd-grid .hd-col,
+#hd-grid {
+  padding: var(--hd-gap);
+  transition: color 0.2s ease, opacity 0.3s ease;
+}
+#hd-grid .hd-col > * {
+  transition: opacity 0.3s ease;
+}
+#hd-col-projects li.hd-current,
+#hd-col-projects li.hd-current a,
+#hd-capabilities-list li.hd-active {
+  color: var(--hd-active);
+}
+#hd-col-projects li.hd-current::after {
+  content: " →";
+  margin-left: 4px;
+  color: var(--hd-active);
+}
+#hd-description {
+  color: var(--hd-active);
+  line-height: 1.5;
+}
+#hd-grid.is-spacer .hd-col > * {
+  opacity: 0;
+}
+@media (max-width: 700px) {
+  :root {
+    --hd-image-width: min(400px, calc(100vw - var(--hd-gap) * 2));
+  }
+  #hd-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    top: auto;
+    left: 4px;
+    bottom: 4px;
+  }
+  #hd-col-description {
+    position: static;
+    order: 1;
+    width: 100%;
+    display: flex !important;
+  }
+  #hd-col-projects {
+    position: static;
+    order: 2;
+    width: 100%;
+  }
+  #hd-col-capabilities {
+    display: none !important;
+  }
+}
+</style>
+      <div id="hd-stage">
+        <div id="hd-scroll">
+          <div id="hd-track"></div>
+        </div>
+        <div id="hd-grid" class="is-spacer">
+          <div class="hd-col" id="hd-col-projects">
+            <ul id="hd-projects-list"></ul>
+          </div>
+          <div class="hd-col" id="hd-col-description">
+            <p id="hd-description"></p>
+          </div>
+          <div class="hd-col" id="hd-col-capabilities">
+            <ul id="hd-capabilities-list"></ul>
+          </div>
+        </div>
+      </div>
+      <script>
+(function () {
+  "use strict";
+  var PROJECTS = window.HD_PROJECTS || [
+    {
+      id: "solace",
+      title: "A Gratitude Increasing App",
+      url: "increasing-gratitude.html",
+      description: "Using gratitude to raise self esteem in the 0 to 1 design for a journal application.",
+      capabilities: ["Web Design", "Branding & Visual", "Product Design"]
+    },
+    {
+      id: "little-otter",
+      title: "Provider Pages for Little Otter",
+      url: "provider-introductions-for-little-otter.html",
+      description: "Custom software to connect multiple teams working on better therapist introductions.",
+      capabilities: ["Product Design", "Web Design"]
+    },
+    {
+      id: "sophia-avenue",
+      title: "9413 Sophia Avenue",
+      url: "are-na-powered-site-for-art-grant.html",
+      description: "Site that reflects biocycling for a project dedicated to architectural memory and deconstruction.",
+      capabilities: [
+        "Web Design",
+        "Branding & Visual",
+        "User Testing",
+        "Web Development"
+      ]
+    },
+    {
+      id: "material-bank",
+      title: "Project Hub for Material Bank",
+      url: "project-hub-for-material-bank.html",
+      description: "Boosted visibility of essential tools and established a centralized workspace in the process for the largest architecural material marketplace.",
+      capabilities: ["Product Design", "User Testing"]
+    },
+    {
+      id: "sites",
+      title: "Misc.",
+      url: "info.html",
+      description: "Website design and development from projects over the years",
+      capabilities: ["Web Design", "Web Development"]
+    }
+  ];
+  var CAPABILITIES = [
+    "Product Design",
+    "User Testing",
+    "Branding & Visual",
+    "Web Design",
+    "Web Development"
+  ];
+  var LOOP_SETS = 3;
+  var stage = document.getElementById("hd-stage");
+  var track = document.getElementById("hd-track");
+  var scrollEl = document.getElementById("hd-scroll");
+  var grid = document.getElementById("hd-grid");
+  var projectList = document.getElementById("hd-projects-list");
+  var capabilityList = document.getElementById("hd-capabilities-list");
+  var description = document.getElementById("hd-description");
+  var setWidth = 0;
+  var currentId = null;
+  var lenis = null;
+  var touchX = 0;
+  var touchY = 0;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var touchAxis = "";
+  var touchMoved = false;
+  var touchOnGrid = false;
+  var touchVelocity = 0;
+  var lastTouchTime = 0;
+  var snapping = false;
+  var centered = false;
+  var lastWidth = 0;
+  var COLLAPSED_COLUMN = 16;
+  var TOUCH_MULTIPLIER = 1.15;
+  var HOLD = 24;
+  var AXIS_LOCK = 6;
+  var WHEEL_LERP = 0.18;
+  var TOUCH_LERP = 0.32;
+  var SNAP_DISTANCE = 28;
+  var SNAP_VELOCITY = 0.28;
+  var SNAP_DURATION = 0.72;
+  var WHEEL_MULTIPLIER = 6.2;
+  function findProject(id) {
+    if (!id) return null;
+    return (
+      PROJECTS.find(function (project) {
+        return project.id === id;
+      }) || null
+    );
+  }
+  function isMobile() {
+    return window.matchMedia("(max-width: 700px)").matches;
+  }
+  function easeOutQuart(t) {
+    return 1 - Math.pow(1 - t, 4);
+  }
+  /*
+    A card belongs to whichever project its own id names, so the
+    source items may sit in any order inside #project-source.
+  */
+  function resolveProjectId(item) {
+    var candidates = [item].concat(
+      Array.prototype.slice.call(item.querySelectorAll("*"))
+    );
+    for (var i = 0; i < candidates.length; i += 1) {
+      var node = candidates[i];
+      var names = [
+        node.getAttribute("data-project-id"),
+        node.id,
+        node.getAttribute("alt"),
+        node.getAttribute("data-name")
+      ];
+      for (var n = 0; n < names.length; n += 1) {
+        var project = findProject((names[n] || "").trim());
+        if (project) return project.id;
+      }
+    }
+    var link = item.querySelector("a[href]");
+    var href = link ? link.getAttribute("href") : "";
+    var byUrl = PROJECTS.find(function (project) {
+      return href && href.indexOf(project.url) !== -1;
+    });
+    return byUrl ? byUrl.id : "";
+  }
+  function sourceItems() {
+    var source = document.getElementById("project-source");
+    if (!source) return [];
+    var dynamic = source.querySelectorAll(".w-dyn-item");
+    var items = dynamic.length
+      ? Array.prototype.slice.call(dynamic)
+      : Array.prototype.filter.call(source.children, function (child) {
+          return child.nodeType === 1;
+        });
+    source.setAttribute("aria-hidden", "true");
+    return items.filter(function (item) {
+      return item.querySelector("img, video") || item.tagName === "IMG";
+    });
+  }
+  function prepareMedia(media, alt) {
+    media.removeAttribute("width");
+    media.removeAttribute("height");
+    if (media.tagName === "VIDEO") {
+      media.autoplay = true;
+      media.loop = true;
+      media.muted = true;
+      media.defaultMuted = true;
+      media.playsInline = true;
+      media.controls = false;
+      media.setAttribute("autoplay", "");
+      media.setAttribute("loop", "");
+      media.setAttribute("muted", "");
+      media.setAttribute("playsinline", "");
+      media.setAttribute("webkit-playsinline", "");
+      media.setAttribute("disablepictureinpicture", "");
+      media.setAttribute("preload", "auto");
+      media.removeAttribute("controls");
+      media.removeAttribute("poster");
+    } else {
+      if (!media.alt) media.alt = alt || "";
+      media.loading = "eager";
+    }
+    return media;
+  }
+  function buildCard(item) {
+    var id = resolveProjectId(item);
+    var project = findProject(id);
+    var media = Array.prototype.slice.call(
+      item.querySelectorAll("img, video")
+    );
+    if (!media.length && item.tagName === "IMG") {
+      media = [item];
+    }
+    if (!media.length) return null;
+    var card = document.createElement("article");
+    card.className = "hd-card";
+    card.dataset.projectId = id;
+    var link = document.createElement("a");
+    link.className = "hd-card-link";
+    link.href = project ? project.url : "#";
+    media.forEach(function (node) {
+      var wrap = document.createElement("div");
+      wrap.className = "hd-image-wrap";
+      wrap.appendChild(
+        prepareMedia(node.cloneNode(true), project ? project.title : "")
+      );
+      link.appendChild(wrap);
+    });
+    card.appendChild(link);
+    return card;
+  }
+  function buildGallery() {
+    var items = sourceItems();
+    for (var set = 0; set < LOOP_SETS; set += 1) {
+      var loopSet = document.createElement("div");
+      loopSet.className = "hd-loop-set";
+      var cards = document.createElement("div");
+      cards.className = "hd-cards";
+      items.forEach(function (item) {
+        var card = buildCard(item);
+        if (card) cards.appendChild(card);
+      });
+      var spacer = document.createElement("div");
+      spacer.className = "hd-loop-spacer";
+      spacer.setAttribute("aria-hidden", "true");
+      loopSet.appendChild(cards);
+      loopSet.appendChild(spacer);
+      track.appendChild(loopSet);
+    }
+    PROJECTS.forEach(function (project) {
+      var item = document.createElement("li");
+      item.dataset.projectId = project.id;
+      item.innerHTML =
+        '<a href="' + project.url + '">' + project.title + "</a>";
+      projectList.appendChild(item);
+    });
+    CAPABILITIES.forEach(function (capability) {
+      var item = document.createElement("li");
+      item.dataset.cap = capability;
+      item.textContent = capability;
+      capabilityList.appendChild(item);
+    });
+  }
+  function playVideos() {
+    track.querySelectorAll("video").forEach(function (video) {
+      video.muted = true;
+      var attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(function () {});
+    });
+  }
+  function visibleColumns() {
+    return Array.prototype.filter.call(
+      grid.querySelectorAll(".hd-col"),
+      function (column) {
+        return getComputedStyle(column).display !== "none";
+      }
+    );
+  }
+  /*
+    Columns animate between the collapsed bar and their content
+    height, so both need to be explicit pixel values.
+  */
+  function applyColumnHeights() {
+    var collapsed = grid.classList.contains("is-spacer");
+    visibleColumns().forEach(function (column) {
+      if (collapsed) {
+        column.style.height = COLLAPSED_COLUMN + "px";
+        return;
+      }
+      var previous = column.style.height;
+      column.style.height = "auto";
+      var natural = Math.ceil(column.getBoundingClientRect().height);
+      column.style.height = previous;
+      requestAnimationFrame(function () {
+        column.style.height = natural + "px";
+      });
+    });
+  }
+  function refresh() {
+    var firstSet = track.querySelector(".hd-loop-set");
+    setWidth = firstSet ? firstSet.offsetWidth : 0;
+    if (lenis && lenis.resize) lenis.resize();
+  }
+  /*
+    Whatever sits under the middle of the screen is the active
+    project. The wide gap at the end of a set is the only empty
+    reading, so anywhere among the images the nearest one holds
+    the panels open however far apart they are.
+  */
+  function cardAtCenter() {
+    var center = scrollEl.clientWidth / 2;
+    var spacers = track.querySelectorAll(".hd-loop-spacer");
+    for (var s = 0; s < spacers.length; s += 1) {
+      var gap = spacers[s].getBoundingClientRect();
+      if (gap.left <= center && gap.right >= center) return null;
+    }
+    var cards = track.querySelectorAll(".hd-card");
+    var nearest = null;
+    var shortest = Infinity;
+    var holding = null;
+    var held = Infinity;
+    for (var i = 0; i < cards.length; i += 1) {
+      var rect = cards[i].getBoundingClientRect();
+      var distance =
+        rect.left > center
+          ? rect.left - center
+          : Math.max(0, center - rect.right);
+      if (distance < shortest) {
+        shortest = distance;
+        nearest = cards[i];
+      }
+      if (cards[i].dataset.projectId === currentId && distance < held) {
+        held = distance;
+        holding = cards[i];
+      }
+    }
+    // A little stickiness, so the panels settle instead of
+    // flicking at the midpoint between two projects.
+    if (holding && held - shortest < HOLD) return holding;
+    return nearest;
+  }
+  function cardScrollTarget(card) {
+    var rect = card.getBoundingClientRect();
+    var offset =
+      rect.left + rect.width / 2 - scrollEl.clientWidth / 2;
+    return lenis.animatedScroll + offset;
+  }
+  /*
+    One swipe moves one project. Cards that share an id stay
+    grouped, so the next stop is the first card whose project
+    is different from the one currently in the middle.
+  */
+  function adjacentCard(direction) {
+    var cards = Array.prototype.slice.call(
+      track.querySelectorAll(".hd-card")
+    );
+    if (!cards.length) return null;
+    var current = cardAtCenter();
+    var center = scrollEl.clientWidth / 2;
+    if (!current) {
+      var best = null;
+      var nearest = Infinity;
+      for (var i = 0; i < cards.length; i += 1) {
+        var mid =
+          cards[i].getBoundingClientRect().left +
+          cards[i].getBoundingClientRect().width / 2;
+        var dist = direction > 0 ? mid - center : center - mid;
+        if (dist > 1 && dist < nearest) {
+          nearest = dist;
+          best = cards[i];
+        }
+      }
+      return best;
+    }
+    var start = cards.indexOf(current);
+    var fromId = current.dataset.projectId;
+    if (direction > 0) {
+      for (var n = start + 1; n < cards.length; n += 1) {
+        if (cards[n].dataset.projectId !== fromId) return cards[n];
+      }
+    } else {
+      for (var p = start - 1; p >= 0; p -= 1) {
+        if (cards[p].dataset.projectId !== fromId) return cards[p];
+      }
+    }
+    return current;
+  }
+  function snapToCard(card) {
+    if (!card || !lenis) return;
+    snapping = true;
+    lenis.scrollTo(cardScrollTarget(card), {
+      force: true,
+      duration: SNAP_DURATION,
+      easing: easeOutQuart
+    });
+  }
+  function updateNavigation() {
+    var nearest = cardAtCenter();
+    var id = nearest ? nearest.dataset.projectId : null;
+    if (id === currentId) return;
+    currentId = id;
+    var project = findProject(id);
+    grid.classList.toggle("is-spacer", !project);
+    projectList.querySelectorAll("li").forEach(function (item) {
+      item.classList.toggle("hd-current", item.dataset.projectId === id);
+    });
+    capabilityList.querySelectorAll("li").forEach(function (item) {
+      item.classList.toggle(
+        "hd-active",
+        !!project && project.capabilities.indexOf(item.dataset.cap) !== -1
+      );
+    });
+    description.textContent = project ? project.description : "";
+    applyColumnHeights();
+  }
+  /*
+    Jumping one whole set leaves the same pixels on screen. Moving
+    the easing state by the same amount keeps the speed unchanged,
+    so the seam cannot be felt.
+  */
+  function loop() {
+    if (!setWidth || !lenis) return;
+    var shift = 0;
+    if (lenis.animatedScroll >= setWidth * 2) shift = -setWidth;
+    else if (lenis.animatedScroll < setWidth) shift = setWidth;
+    if (!shift) return;
+    lenis.animatedScroll += shift;
+    lenis.targetScroll += shift;
+    var animate = lenis.animate;
+    if (animate) {
+      if (typeof animate.value === "number") animate.value += shift;
+      if (typeof animate.from === "number") animate.from += shift;
+      if (typeof animate.to === "number") animate.to += shift;
+    }
+    lenis.setScroll(lenis.animatedScroll);
+  }
+  /*
+    Wheel stays tied to the gesture: each tick moves the target
+    the same distance, and Lenis eases the pixels toward it so
+    the track does not jump notch to notch.
+  */
+  function move(delta, lerp) {
+    lenis.scrollTo(lenis.targetScroll + delta, {
+      force: true,
+      lerp: lerp
+    });
+  }
+  function onWheel(event) {
+    var delta =
+      Math.abs(event.deltaY) >= Math.abs(event.deltaX)
+        ? event.deltaY
+        : event.deltaX;
+    if (!delta) return;
+    centered = true;
+    snapping = false;
+    if (event.cancelable) event.preventDefault();
+    move(delta * WHEEL_MULTIPLIER, WHEEL_LERP);
+  }
+  /*
+    Only real movement counts as taking over the scroll position.
+    Touching the screen while the page settles used to cancel the
+    opening position and leave the track at the first card.
+  */
+  function onTouchStart(event) {
+    if (!event.touches || event.touches.length !== 1) return;
+    snapping = false;
+    touchOnGrid = true;
+    touchX = event.touches[0].clientX;
+    touchY = event.touches[0].clientY;
+    touchStartX = touchX;
+    touchStartY = touchY;
+    touchAxis = "";
+    touchMoved = false;
+    touchVelocity = 0;
+    lastTouchTime = performance.now();
+    playVideos();
+  }
+  /*
+    The axis is chosen once, from the shape of the swipe so far,
+    and then held for the rest of it. Choosing frame by frame let
+    a sideways swipe that ran out of screen fall back on the up
+    and down drift of the hand and send the track backwards.
+  */
+  function onTouchMove(event) {
+    if (!touchOnGrid) return;
+    if (!event.touches || event.touches.length !== 1) {
+      touchOnGrid = false;
+      return;
+    }
+    var x = event.touches[0].clientX;
+    var y = event.touches[0].clientY;
+    if (!touchAxis) {
+      var travelX = Math.abs(x - touchStartX);
+      var travelY = Math.abs(y - touchStartY);
+      // Too small to read as a swipe yet, and small enough that
+      // a tap still reaches the link underneath.
+      if (Math.max(travelX, travelY) < AXIS_LOCK) {
+        touchX = x;
+        touchY = y;
+        return;
+      }
+      touchAxis = travelX >= travelY ? "x" : "y";
+    }
+    var delta = touchAxis === "x" ? touchX - x : touchY - y;
+    touchX = x;
+    touchY = y;
+    if (!delta) return;
+    var now = performance.now();
+    var dt = Math.max(8, now - lastTouchTime);
+    var instant = delta / dt;
+    touchVelocity = touchVelocity * 0.55 + instant * 0.45;
+    lastTouchTime = now;
+    touchMoved = true;
+    centered = true;
+    snapping = false;
+    if (event.cancelable) event.preventDefault();
+    move(delta * TOUCH_MULTIPLIER, TOUCH_LERP);
+  }
+  /*
+    On phones, lifting the finger finishes the gesture by
+    centering the next (or previous) project. A tiny swipe
+    that never committed settles back on whatever is current.
+  */
+  function onTouchEnd() {
+    if (!touchOnGrid) {
+      touchAxis = "";
+      return;
+    }
+    touchOnGrid = false;
+    if (isMobile() && touchMoved) {
+      var paused = performance.now() - lastTouchTime > 90;
+      var travel =
+        touchAxis === "x"
+          ? touchStartX - touchX
+          : touchStartY - touchY;
+      var velocity = paused ? 0 : touchVelocity;
+      var direction = 0;
+      if (
+        Math.abs(velocity) >= SNAP_VELOCITY ||
+        Math.abs(travel) >= SNAP_DISTANCE
+      ) {
+        direction =
+          Math.abs(velocity) >= SNAP_VELOCITY
+            ? velocity > 0
+              ? 1
+              : -1
+            : travel > 0
+              ? 1
+              : -1;
+      }
+      snapToCard(
+        direction === 0 ? cardAtCenter() : adjacentCard(direction)
+      );
+    }
+    touchAxis = "";
+    touchVelocity = 0;
+  }
+  function onClick(event) {
+    if (!touchMoved) return;
+    var link = event.target.closest && event.target.closest("#hd-grid a");
+    if (link) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    touchMoved = false;
+    touchOnGrid = false;
+  }
+  /*
+    Open on the empty gap so neither the first nor last card shows.
+  */
+  function centerGap() {
+    if (centered) return;
+    refresh();
+    var middleSet = track.querySelectorAll(".hd-loop-set")[1];
+    var spacer = middleSet && middleSet.querySelector(".hd-loop-spacer");
+    if (!spacer) return;
+    var trackLeft = track.getBoundingClientRect().left;
+    var rect = spacer.getBoundingClientRect();
+    lenis.scrollTo(
+      Math.round(
+        rect.left - trackLeft + rect.width / 2 - scrollEl.clientWidth / 2
+      ),
+      { immediate: true, force: true }
+    );
+    updateNavigation();
+    requestAnimationFrame(function () {
+      stage.classList.add("is-ready");
+    });
+  }
+  function start() {
+    if (window.HD_PROJECTS) PROJECTS = window.HD_PROJECTS;
+    if (!window.Lenis) return;
+    buildGallery();
+    applyColumnHeights();
+    refresh();
+    playVideos();
+    lenis = new window.Lenis({
+      wrapper: scrollEl,
+      content: track,
+      orientation: "horizontal",
+      gestureOrientation: "both",
+      smoothWheel: false,
+      syncTouch: false,
+      lerp: WHEEL_LERP,
+      touchMultiplier: TOUCH_MULTIPLIER
+    });
+    function frame(time) {
+      lenis.raf(time);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    lenis.on("scroll", function () {
+      loop();
+      updateNavigation();
+    });
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    window.addEventListener("click", onClick, true);
+    /*
+      Hiding the mobile address bar fires a resize. Reacting to it
+      would resize the cards mid-scroll, so only a width change
+      counts as a real layout change.
+    */
+    lastWidth = window.innerWidth;
+    window.addEventListener("resize", function () {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      refresh();
+      updateNavigation();
+    });
+    track.querySelectorAll("img, video").forEach(function (media) {
+      media.addEventListener("load", centerGap);
+      media.addEventListener("loadedmetadata", centerGap);
+    });
+    // Text metrics shift once the webfont swaps in.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        refresh();
+        centerGap();
+      });
+    }
+    centerGap();
+    /*
+      Phones keep settling after load as lazy images resolve and
+      the address bar collapses, so hold the opening gap until the
+      reader actually scrolls.
+    */
+    [100, 300, 600, 1200].forEach(function (delay) {
+      window.setTimeout(centerGap, delay);
+    });
+  }
+  function boot() {
+    var ready = window.arenaCMS || Promise.resolve();
+    ready.then(function () {
+      window.setTimeout(start, 200);
+    });
+  }
+  if (document.readyState === "complete") {
+    boot();
+  } else {
+    window.addEventListener("load", boot, { once: true });
+  }
+})();
+</script>
+    </div>
+    <div id="project-source" class="hd-loop-set">
+      <div id="solace" class="hd-project">
+        <div data-poster-url="videos/solace_poster.0000000.jpg" data-video-urls="videos/solace_mp4.mp4,videos/solace_webm.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video w-background-video w-background-video-atom"><video id="00e2c9c4-c777-4022-9172-6bef6689f496-video" autoplay="" loop="" style="background-image:url(&quot;videos/solace_poster.0000000.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+            <source src="videos/solace_mp4.mp4" data-wf-ignore="true">
+            <source src="videos/solace_webm.webm" data-wf-ignore="true">
+          </video></div>
+      </div>
+      <div id="little-otter" class="hd-project">
+        <div data-poster-url="videos/ScrollCapture-Sept-19-2026-from-Little-Otter_poster.0000000.jpg" data-video-urls="videos/ScrollCapture-Sept-19-2026-from-Little-Otter_mp4.mp4,videos/ScrollCapture-Sept-19-2026-from-Little-Otter_webm.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video w-background-video w-background-video-atom"><video id="e8bc60f4-12b4-6d02-cf1a-39ab613a49c3-video" autoplay="" loop="" style="background-image:url(&quot;videos/ScrollCapture-Sept-19-2026-from-Little-Otter_poster.0000000.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+            <source src="videos/ScrollCapture-Sept-19-2026-from-Little-Otter_mp4.mp4" data-wf-ignore="true">
+            <source src="videos/ScrollCapture-Sept-19-2026-from-Little-Otter_webm.webm" data-wf-ignore="true">
+          </video></div>
+      </div>
+      <div id="sophia-avenue" class="hd-project">
+        <div data-poster-url="videos/Screen-Recording-2026-09-28-at-2.04.04-PM_poster.0000000.jpg" data-video-urls="videos/Screen-Recording-2026-09-28-at-2.04.04-PM_mp4.mp4,videos/Screen-Recording-2026-09-28-at-2.04.04-PM_webm.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="w-background-video w-background-video-atom"><video id="f8b61ef7-822f-9039-4094-8b2129c771f2-video" autoplay="" loop="" style="background-image:url(&quot;videos/Screen-Recording-2026-09-28-at-2.04.04-PM_poster.0000000.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+            <source src="videos/Screen-Recording-2026-09-28-at-2.04.04-PM_mp4.mp4" data-wf-ignore="true">
+            <source src="videos/Screen-Recording-2026-09-28-at-2.04.04-PM_webm.webm" data-wf-ignore="true">
+          </video></div>
+      </div>
+      <div id="material-bank" class="hd-project">
+        <div data-poster-url="videos/Screen-Recording-2026-10-12-at-4.48.22-PM_poster.0000000.jpg" data-video-urls="videos/Screen-Recording-2026-10-12-at-4.48.22-PM_mp4.mp4,videos/Screen-Recording-2026-10-12-at-4.48.22-PM_webm.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="w-background-video w-background-video-atom"><video id="efe8084b-1b5a-2278-afa7-742c37ec3422-video" autoplay="" loop="" style="background-image:url(&quot;videos/Screen-Recording-2026-10-12-at-4.48.22-PM_poster.0000000.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+            <source src="videos/Screen-Recording-2026-10-12-at-4.48.22-PM_mp4.mp4" data-wf-ignore="true">
+            <source src="videos/Screen-Recording-2026-10-12-at-4.48.22-PM_webm.webm" data-wf-ignore="true">
+          </video></div>
+      </div>
+      <div id="sites" class="hd-project">
+        <div data-poster-url="videos/Screen-Recording-2026-08-27-at-5.29.35-PM_poster.0000000.jpg" data-video-urls="videos/Screen-Recording-2026-08-27-at-5.29.35-PM_mp4.mp4,videos/Screen-Recording-2026-08-27-at-5.29.35-PM_webm.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="w-background-video w-background-video-atom"><video id="bfffaf48-69d3-561e-bcf8-c6e54c112f4e-video" autoplay="" loop="" style="background-image:url(&quot;videos/Screen-Recording-2026-08-27-at-5.29.35-PM_poster.0000000.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+            <source src="videos/Screen-Recording-2026-08-27-at-5.29.35-PM_mp4.mp4" data-wf-ignore="true">
+            <source src="videos/Screen-Recording-2026-08-27-at-5.29.35-PM_webm.webm" data-wf-ignore="true">
+          </video></div>
+      </div>
+    </div>
+    <div class="title-wrap fixed">
+      <p class="title">Harper Daniel is a freelance<br>digital designer and developer. <br>She is happy to be here. </p>
+    </div>
+  </div>
+  <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=672e7e5e798e20bcafe9482c" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+  <script src="js/webflow.js" type="text/javascript"></script>
+<script src="js/arena-config.js"></script>
+<script src="js/arena-cms.js"></script>
+</body>
+</html>
